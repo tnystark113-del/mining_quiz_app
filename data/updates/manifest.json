@@ -1,0 +1,5 @@
+{
+  "version": "2.0.0",
+  "notes": "Sample local update manifest.",
+  "question_patch": "D:\\bots_scripts\\mining_quiz_app\\data\\updates\\patches\\questions_patch.csv"
+}
