@@ -120,13 +120,13 @@ class MainWindow(QMainWindow):
         page_icons = {
             "Dashboard": ("dashboard.png", QStyle.StandardPixmap.SP_DesktopIcon),
             "Quiz Center": ("quiz.png", QStyle.StandardPixmap.SP_MediaPlay),
-            "Learning Center": ("quiz.png", QStyle.StandardPixmap.SP_DialogHelpButton),
+            "Learning Center": ("learning.png", QStyle.StandardPixmap.SP_DialogHelpButton),
             "Analytics": ("analytics.png", QStyle.StandardPixmap.SP_FileDialogDetailedView),
             "Leaderboard": ("leaderboard.png", QStyle.StandardPixmap.SP_ArrowUp),
             "Faculty": ("admin.png", QStyle.StandardPixmap.SP_ComputerIcon),
             "Question Bank": ("admin.png", QStyle.StandardPixmap.SP_FileDialogContentsView),
-            "Reports": ("analytics.png", QStyle.StandardPixmap.SP_DialogSaveButton),
-            "Update Center": ("admin.png", QStyle.StandardPixmap.SP_BrowserReload),
+            "Reports": ("reports.png", QStyle.StandardPixmap.SP_DialogSaveButton),
+            "Update Center": ("update.png", QStyle.StandardPixmap.SP_BrowserReload),
         }
         for label, page in self.page_specs:
             item = QListWidgetItem(label)
@@ -138,6 +138,7 @@ class MainWindow(QMainWindow):
         self.nav.currentRowChanged.connect(self._on_page_changed)
         self.sidebar_layout.addWidget(self.nav)
         logout_btn = QPushButton("Logout")
+        logout_btn.setIcon(optional_icon("logout.png", fallback=QStyle.StandardPixmap.SP_DialogCloseButton, widget=self))
         logout_btn.clicked.connect(self.on_logout)
         self.sidebar_layout.addWidget(logout_btn)
 
@@ -158,6 +159,7 @@ class MainWindow(QMainWindow):
         header_layout.addLayout(title_block)
         header_layout.addStretch(1)
         refresh_btn = QPushButton("Refresh View")
+        refresh_btn.setIcon(optional_icon("refresh.png", fallback=QStyle.StandardPixmap.SP_BrowserReload, widget=self))
         refresh_btn.clicked.connect(self.refresh_current_page)
         header_layout.addWidget(refresh_btn)
         content_layout.addWidget(header)

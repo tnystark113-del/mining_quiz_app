@@ -5,6 +5,7 @@ from __future__ import annotations
 from PyQt6.QtWidgets import QGridLayout, QLabel, QTextEdit, QVBoxLayout, QWidget
 
 from app.services.analytics import AnalyticsService
+from app.ui.assets import apply_optional_wallpaper
 from app.ui.chart_widgets import ChartCard
 from app.ui.components import CardFrame, SectionTitle, StatCard
 
@@ -18,6 +19,8 @@ class AnalyticsWidget(QWidget):
         self.refresh()
 
     def _build(self) -> None:
+        self.setObjectName("analyticsPage")
+        apply_optional_wallpaper(self, "analytics_bg.jpg", object_name="analyticsPage", overlay="rgba(15, 23, 42, 0.78)")
         root = QVBoxLayout(self)
         root.addWidget(SectionTitle("Analytics", "Score trends, subject comparison, and weak-topic heatmap"))
 

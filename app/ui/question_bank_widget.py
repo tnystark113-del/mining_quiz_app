@@ -22,6 +22,7 @@ from PyQt6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QScrollArea,
+    QStyle,
     QTableWidget,
     QTableWidgetItem,
     QTextEdit,
@@ -35,6 +36,7 @@ from app.models.constants import CORRECT_OPTIONS, MINING_TOPICS, QUESTION_DIFFIC
 from app.services.admin_panel import AdminService
 from app.services.notifications import NotificationService
 from app.services.question_manager import QuestionManager
+from app.ui.assets import optional_icon
 from app.ui.components import CardFrame, InlineFeedbackLabel, LoadingStrip, SectionTitle, apply_screen_safe_geometry, show_toast
 
 
@@ -114,6 +116,7 @@ class QuestionEditorDialog(QDialog):
         cancel_btn = QPushButton("Cancel")
         cancel_btn.clicked.connect(self.reject)
         save_btn = QPushButton("Save")
+        save_btn.setIcon(optional_icon("save.png", fallback=QStyle.StandardPixmap.SP_DialogSaveButton, widget=self))
         save_btn.clicked.connect(self._save)
         button_row.addWidget(cancel_btn)
         button_row.addWidget(save_btn)
@@ -482,9 +485,11 @@ class QuestionPreviewDialog(QDialog):
         button_row = QHBoxLayout()
         button_row.addStretch(1)
         self.delete_btn = QPushButton("Delete Question")
+        self.delete_btn.setIcon(optional_icon("delete.png", fallback=QStyle.StandardPixmap.SP_TrashIcon, widget=self))
         self.delete_btn.clicked.connect(self._delete_question)
         self.delete_btn.setVisible(self._can_delete())
         self.approve_btn = QPushButton("Approve Question")
+        self.approve_btn.setIcon(optional_icon("approve.png", fallback=QStyle.StandardPixmap.SP_DialogApplyButton, widget=self))
         self.approve_btn.clicked.connect(self._approve_question)
         self.approve_btn.setVisible(self._can_approve())
         close_btn = QPushButton("Close")
@@ -744,18 +749,23 @@ class QuestionBankWidget(QWidget):
 
         if self._can_manage_csv():
             import_btn = QPushButton("Import CSV")
+            import_btn.setIcon(optional_icon("import.png", fallback=QStyle.StandardPixmap.SP_DialogOpenButton, widget=self))
             import_btn.clicked.connect(self._import_csv)
             export_filtered_btn = QPushButton("Export Filtered")
+            export_filtered_btn.setIcon(optional_icon("export.png", fallback=QStyle.StandardPixmap.SP_DialogSaveButton, widget=self))
             export_filtered_btn.clicked.connect(self._export_filtered_csv)
             template_btn = QPushButton("Download Template")
+            template_btn.setIcon(optional_icon("reports.png", fallback=QStyle.StandardPixmap.SP_FileIcon, widget=self))
             template_btn.clicked.connect(self._export_template_csv)
             layout.addWidget(import_btn)
             layout.addWidget(export_filtered_btn)
             layout.addWidget(template_btn)
 
         self.undo_btn = QPushButton("Undo")
+        self.undo_btn.setIcon(optional_icon("refresh.png", fallback=QStyle.StandardPixmap.SP_ArrowBack, widget=self))
         self.undo_btn.clicked.connect(self._undo_last_action)
         self.redo_btn = QPushButton("Redo")
+        self.redo_btn.setIcon(optional_icon("refresh.png", fallback=QStyle.StandardPixmap.SP_ArrowForward, widget=self))
         self.redo_btn.clicked.connect(self._redo_last_action)
         layout.addWidget(self.undo_btn)
         layout.addWidget(self.redo_btn)
@@ -826,12 +836,16 @@ class QuestionBankWidget(QWidget):
 
         action_row = QHBoxLayout()
         self.preview_btn = QPushButton("Preview Selected")
+        self.preview_btn.setIcon(optional_icon("reports.png", fallback=QStyle.StandardPixmap.SP_FileDialogDetailedView, widget=self))
         self.preview_btn.clicked.connect(self._open_selected_preview)
         self.bulk_approve_btn = QPushButton("Bulk Approve")
+        self.bulk_approve_btn.setIcon(optional_icon("approve.png", fallback=QStyle.StandardPixmap.SP_DialogApplyButton, widget=self))
         self.bulk_approve_btn.clicked.connect(self._bulk_approve_selected)
         self.bulk_delete_btn = QPushButton("Bulk Delete")
+        self.bulk_delete_btn.setIcon(optional_icon("delete.png", fallback=QStyle.StandardPixmap.SP_TrashIcon, widget=self))
         self.bulk_delete_btn.clicked.connect(self._bulk_delete_selected)
         self.bulk_export_btn = QPushButton("Export Selected")
+        self.bulk_export_btn.setIcon(optional_icon("export.png", fallback=QStyle.StandardPixmap.SP_DialogSaveButton, widget=self))
         self.bulk_export_btn.clicked.connect(self._export_selected_csv)
         action_row.addWidget(self.preview_btn)
         action_row.addWidget(self.bulk_approve_btn)
@@ -858,6 +872,7 @@ class QuestionBankWidget(QWidget):
         footer.addWidget(self.prev_page_btn)
         footer.addWidget(self.next_page_btn)
         self.new_question_btn = QPushButton("New Question")
+        self.new_question_btn.setIcon(optional_icon("quiz.png", fallback=QStyle.StandardPixmap.SP_FileDialogNewFolder, widget=self))
         self.new_question_btn.clicked.connect(self._open_new_question)
         footer.addWidget(self.new_question_btn)
         return footer

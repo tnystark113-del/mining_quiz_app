@@ -22,6 +22,7 @@ from PyQt6.QtWidgets import (
 from app.models.constants import ASSIGNMENT_STATUSES, DEFAULT_BATCH_TYPES, QUIZ_TYPES, SUBJECTS, MINING_TOPICS
 from app.services.admin_panel import AdminService
 from app.services.faculty_service import FacultyService
+from app.ui.assets import apply_optional_wallpaper
 from app.ui.components import CardFrame, SectionTitle
 
 
@@ -35,6 +36,8 @@ class FacultyWidget(QWidget):
         self.refresh()
 
     def _build(self) -> None:
+        self.setObjectName("adminPage")
+        apply_optional_wallpaper(self, "admin_bg.jpg", object_name="adminPage", overlay="rgba(15, 23, 42, 0.78)")
         root = QVBoxLayout(self)
         root.addWidget(SectionTitle("Faculty / Admin", "Create tests, assign batches, and monitor submissions"))
 

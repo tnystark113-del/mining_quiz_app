@@ -25,7 +25,7 @@ from app.services.question_manager import QuestionManager
 from app.services.quiz_engine import QuizEngine
 from app.services.report_service import ReportService
 from app.services.update_service import UpdateService
-from app.ui.assets import application_icon
+from app.ui.assets import application_icon, ensure_default_assets
 from app.ui.login_window import LoginWindow
 from app.ui.main_window import MainWindow
 from app.ui.theme import DARK_THEME
@@ -35,6 +35,7 @@ def run() -> None:
     logger = setup_logging()
     QGuiApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication(sys.argv)
+    ensure_default_assets()
     app.setStyleSheet(DARK_THEME)
     icon = application_icon()
     if not icon.isNull():
