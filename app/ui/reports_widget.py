@@ -39,8 +39,8 @@ class ReportsWidget(QWidget):
     def _build(self) -> None:
         root = QVBoxLayout(self)
         root.setSpacing(16)
-        root.addWidget(SectionTitle("Reports", "Certificates, audit timeline, and backup recovery tools"))
-        self.loading_strip = LoadingStrip("Loading reports...")
+        root.addWidget(SectionTitle("Reports & Recovery", "Generate audit-ready reports, certificates, restore points, and administrator timelines"))
+        self.loading_strip = LoadingStrip("Preparing report intelligence...")
         root.addWidget(self.loading_strip)
 
         summary_row = QHBoxLayout()
@@ -48,7 +48,7 @@ class ReportsWidget(QWidget):
         self.rejections_card = StatCard("Rejections", "0", accent="#F59E0B")
         self.deletions_card = StatCard("Deletions", "0", accent="#EF4444")
         self.faculty_uploads_card = StatCard("Faculty Uploads", "0", accent="#8B5CF6")
-        self.student_submissions_card = StatCard("Student Submissions", "0", accent="#2563EB")
+        self.student_submissions_card = StatCard("Student Submissions", "0", accent="#2F6BFF")
         for card in [
             self.approvals_card,
             self.rejections_card,
@@ -70,9 +70,9 @@ class ReportsWidget(QWidget):
         self.activity_filter.addItem("Faculty Uploads", "faculty_uploads")
         self.activity_filter.addItem("Student Submissions", "student_submissions")
         self.activity_filter.currentIndexChanged.connect(self.refresh)
-        refresh_activity_btn = QPushButton("Refresh Activity")
+        refresh_activity_btn = QPushButton("Refresh Timeline")
         refresh_activity_btn.clicked.connect(self.refresh)
-        activity_header.addWidget(QLabel("Activity Timeline"))
+        activity_header.addWidget(QLabel("Administrative Audit Timeline"))
         activity_header.addStretch(1)
         activity_header.addWidget(self.activity_filter)
         activity_header.addWidget(refresh_activity_btn)
@@ -92,13 +92,13 @@ class ReportsWidget(QWidget):
         recovery_card = CardFrame()
         recovery_layout = QVBoxLayout(recovery_card)
         recovery_header = QHBoxLayout()
-        recovery_header.addWidget(QLabel("Backup & Recovery"))
+        recovery_header.addWidget(QLabel("Backup & Recovery Manager"))
         recovery_header.addStretch(1)
-        create_backup_btn = QPushButton("Create Backup")
+        create_backup_btn = QPushButton("Create Restore Point")
         create_backup_btn.clicked.connect(self._create_backup)
-        restore_backup_btn = QPushButton("Restore Selected Backup")
+        restore_backup_btn = QPushButton("Restore Selected Point")
         restore_backup_btn.clicked.connect(self._restore_selected_backup)
-        refresh_backups_btn = QPushButton("Refresh Backups")
+        refresh_backups_btn = QPushButton("Refresh Recovery List")
         refresh_backups_btn.clicked.connect(self._refresh_backups)
         recovery_header.addWidget(create_backup_btn)
         recovery_header.addWidget(restore_backup_btn)
@@ -109,14 +109,14 @@ class ReportsWidget(QWidget):
         root.addWidget(recovery_card)
 
         actions = QHBoxLayout()
-        report_btn = QPushButton("Generate My Report PDF")
+        report_btn = QPushButton("Generate Performance Report")
         report_btn.clicked.connect(self._generate_report)
         actions.addWidget(report_btn)
         root.addLayout(actions)
 
         certificate_card = CardFrame()
         form = QFormLayout(certificate_card)
-        self.certificate_title = QLineEdit("Top Scorer")
+        self.certificate_title = QLineEdit("Top Performer")
         self.certificate_reason = QLineEdit("Outstanding performance in Mining Exam Prep")
         cert_btn = QPushButton("Generate Certificate")
         cert_btn.clicked.connect(self._generate_certificate)
@@ -126,11 +126,11 @@ class ReportsWidget(QWidget):
         root.addWidget(certificate_card)
 
         self.output_list = QListWidget()
-        root.addWidget(QLabel("Recent Certificates"))
+        root.addWidget(QLabel("Recent Certificate Exports"))
         root.addWidget(self.output_list)
 
     def refresh(self) -> None:
-        self.loading_strip.set_loading(True, "Loading reports...")
+        self.loading_strip.set_loading(True, "Preparing report intelligence...")
         try:
             summary = self.report_service.activity_summary()
             self.approvals_card.set_value(str(summary["approvals"]))

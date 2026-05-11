@@ -40,15 +40,16 @@ class LeaderboardWidget(QWidget):
 
     def _build(self) -> None:
         self.setObjectName("leaderboardPage")
-        apply_optional_wallpaper(self, "leaderboard_bg.jpg", object_name="leaderboardPage", overlay="rgba(15, 23, 42, 0.76)")
+        apply_optional_wallpaper(self, "leaderboard_bg.jpg", object_name="leaderboardPage", overlay="rgba(7, 17, 31, 0.80)")
         root = QVBoxLayout(self)
-        root.addWidget(SectionTitle("Leaderboard", "Podium rankings, movement snapshots, and LAN sharing"))
+        root.setSpacing(14)
+        root.addWidget(SectionTitle("Leaderboard Arena", "Podium rankings, class competition, and LAN-ready performance snapshots"))
 
         controls = QHBoxLayout()
         self.batch_selector = QComboBox()
         self.batch_selector.addItem("All Batches", None)
         self.batch_selector.currentIndexChanged.connect(self.refresh)
-        refresh_btn = QPushButton("Refresh")
+        refresh_btn = QPushButton("Refresh Rankings")
         refresh_btn.clicked.connect(self.refresh)
         host_btn = QPushButton("Broadcast LAN Snapshot")
         host_btn.clicked.connect(self._broadcast_lan)
@@ -62,9 +63,9 @@ class LeaderboardWidget(QWidget):
 
         podium_row = QHBoxLayout()
         self.podium_cards = [
-            StatCard("1st", "-", accent="#F59E0B"),
-            StatCard("2nd", "-", accent="#94A3B8"),
-            StatCard("3rd", "-", accent="#CD7C2F"),
+            StatCard("Gold Rank", "-", accent="#F59E0B"),
+            StatCard("Silver Rank", "-", accent="#94A3B8"),
+            StatCard("Bronze Rank", "-", accent="#CD7C2F"),
         ]
         for card in self.podium_cards:
             podium_row.addWidget(card)
@@ -79,7 +80,7 @@ class LeaderboardWidget(QWidget):
 
         lan_card = CardFrame()
         lan_layout = QVBoxLayout(lan_card)
-        lan_layout.addWidget(QLabel("LAN Snapshots"))
+        lan_layout.addWidget(QLabel("LAN Competition Feed"))
         self.lan_list = QListWidget()
         lan_layout.addWidget(self.lan_list)
         body.addWidget(lan_card, 1)

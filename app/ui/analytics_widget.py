@@ -20,15 +20,16 @@ class AnalyticsWidget(QWidget):
 
     def _build(self) -> None:
         self.setObjectName("analyticsPage")
-        apply_optional_wallpaper(self, "analytics_bg.jpg", object_name="analyticsPage", overlay="rgba(15, 23, 42, 0.78)")
+        apply_optional_wallpaper(self, "analytics_bg.jpg", object_name="analyticsPage", overlay="rgba(7, 17, 31, 0.80)")
         root = QVBoxLayout(self)
-        root.addWidget(SectionTitle("Analytics", "Score trends, subject comparison, and weak-topic heatmap"))
+        root.setSpacing(14)
+        root.addWidget(SectionTitle("Performance Intelligence", "Readiness, accuracy, learning velocity, and weak-topic signals"))
 
         stats = QGridLayout()
-        self.average_card = StatCard("Average Score", "0", accent="#2563EB")
+        self.average_card = StatCard("Readiness Score", "0", accent="#2F6BFF")
         self.accuracy_card = StatCard("Accuracy", "0%", accent="#22C55E")
-        self.speed_card = StatCard("Speed", "0", accent="#F59E0B")
-        self.weak_card = StatCard("Weak Topics", "0", accent="#EF4444")
+        self.speed_card = StatCard("Learning Velocity", "0", accent="#F59E0B")
+        self.weak_card = StatCard("Weak Signals", "0", accent="#EF4444")
         stats.addWidget(self.average_card, 0, 0)
         stats.addWidget(self.accuracy_card, 0, 1)
         stats.addWidget(self.speed_card, 0, 2)
@@ -39,14 +40,14 @@ class AnalyticsWidget(QWidget):
         self.bar_chart = ChartCard()
         self.pie_chart = ChartCard()
         chart_grid = QGridLayout()
-        chart_grid.addWidget(self._wrap_chart("Line Chart", self.line_chart), 0, 0)
-        chart_grid.addWidget(self._wrap_chart("Bar Chart", self.bar_chart), 0, 1)
-        chart_grid.addWidget(self._wrap_chart("Pie Chart", self.pie_chart), 1, 0, 1, 2)
+        chart_grid.addWidget(self._wrap_chart("Score Trajectory", self.line_chart), 0, 0)
+        chart_grid.addWidget(self._wrap_chart("Subject Ranking", self.bar_chart), 0, 1)
+        chart_grid.addWidget(self._wrap_chart("Weak-Topic Share", self.pie_chart), 1, 0, 1, 2)
         root.addLayout(chart_grid)
 
         self.heatmap_text = QTextEdit()
         self.heatmap_text.setReadOnly(True)
-        root.addWidget(self._wrap_chart("Weak Topic Heatmap", self.heatmap_text))
+        root.addWidget(self._wrap_chart("Weak-Topic Analyzer", self.heatmap_text))
 
     def _wrap_chart(self, title: str, body: QWidget) -> QWidget:
         card = CardFrame()
@@ -67,22 +68,22 @@ class AnalyticsWidget(QWidget):
         self._plot_bar(metrics["subject_progress"])
         self._plot_pie(metrics["topic_heatmap"])
         self.heatmap_text.setText(
-            "\n".join(f"{topic}: {count}" for topic, count in metrics["topic_heatmap"].items()) or "No weak-topic data yet."
+            "\n".join(f"{topic}: {count}" for topic, count in metrics["topic_heatmap"].items()) or "Smart weak-topic insights will appear after more exam attempts."
         )
 
     def _plot_line(self, trend: list[dict]) -> None:
         axis = self.line_chart.clear_axes()
-        axis.plot(range(1, len(trend) + 1), [row["score"] for row in trend], color="#2563EB", linewidth=2.2)
+        axis.plot(range(1, len(trend) + 1), [row["score"] for row in trend], color="#2F6BFF", linewidth=2.2)
         axis.set_title("Score Trend", color="#F8FAFC")
-        axis.grid(color="#334155", alpha=0.3)
+        axis.grid(color="#00D4FF", alpha=0.16)
         self.line_chart.canvas.draw_idle()
 
     def _plot_bar(self, subject_progress: dict[str, float]) -> None:
         axis = self.bar_chart.clear_axes()
-        axis.bar(subject_progress.keys(), subject_progress.values(), color="#22C55E")
+        axis.bar(subject_progress.keys(), subject_progress.values(), color="#00D4FF")
         axis.set_title("Subject Comparison", color="#F8FAFC")
         axis.tick_params(axis="x", rotation=30)
-        axis.grid(color="#334155", alpha=0.2, axis="y")
+        axis.grid(color="#00D4FF", alpha=0.14, axis="y")
         self.bar_chart.canvas.draw_idle()
 
     def _plot_pie(self, topic_heatmap: dict[str, int]) -> None:

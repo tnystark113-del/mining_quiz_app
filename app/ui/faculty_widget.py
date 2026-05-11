@@ -23,7 +23,7 @@ from app.models.constants import ASSIGNMENT_STATUSES, DEFAULT_BATCH_TYPES, QUIZ_
 from app.services.admin_panel import AdminService
 from app.services.faculty_service import FacultyService
 from app.ui.assets import apply_optional_wallpaper
-from app.ui.components import CardFrame, SectionTitle
+from app.ui.components import CardFrame, SectionTitle, show_toast
 
 
 class FacultyWidget(QWidget):
@@ -37,9 +37,10 @@ class FacultyWidget(QWidget):
 
     def _build(self) -> None:
         self.setObjectName("adminPage")
-        apply_optional_wallpaper(self, "admin_bg.jpg", object_name="adminPage", overlay="rgba(15, 23, 42, 0.78)")
+        apply_optional_wallpaper(self, "admin_bg.jpg", object_name="adminPage", overlay="rgba(7, 17, 31, 0.82)")
         root = QVBoxLayout(self)
-        root.addWidget(SectionTitle("Faculty / Admin", "Create tests, assign batches, and monitor submissions"))
+        root.setSpacing(14)
+        root.addWidget(SectionTitle("Faculty Command", "Publish disciplined CBT assignments, manage cohorts, and monitor learner submissions"))
 
         tabs = QTabWidget()
         tabs.addTab(self._batch_tab(), "Batch Management")
@@ -53,12 +54,15 @@ class FacultyWidget(QWidget):
         card = CardFrame()
         form = QFormLayout(card)
         self.batch_name_input = QLineEdit()
+        self.batch_name_input.setPlaceholderText("e.g. Mining GATE 2026 Morning Cohort")
         self.batch_type_input = QComboBox()
         self.batch_type_input.addItems(DEFAULT_BATCH_TYPES)
         self.batch_department_input = QLineEdit()
+        self.batch_department_input.setPlaceholderText("Department or class group")
         self.batch_description_input = QTextEdit()
         self.batch_description_input.setMaximumHeight(80)
-        create_btn = QPushButton("Create Batch")
+        self.batch_description_input.setPlaceholderText("Short operational notes for this cohort")
+        create_btn = QPushButton("Create Learning Cohort")
         create_btn.clicked.connect(self._create_batch)
         form.addRow("Name", self.batch_name_input)
         form.addRow("Type", self.batch_type_input)
@@ -76,6 +80,7 @@ class FacultyWidget(QWidget):
         card = CardFrame()
         form = QFormLayout(card)
         self.assignment_title_input = QLineEdit()
+        self.assignment_title_input.setPlaceholderText("e.g. Ventilation Booster Test")
         self.assignment_batch_input = QComboBox()
         self.assignment_quiz_type = QComboBox()
         self.assignment_quiz_type.addItems(QUIZ_TYPES)
@@ -90,7 +95,8 @@ class FacultyWidget(QWidget):
         self.assignment_status.addItems(ASSIGNMENT_STATUSES)
         self.assignment_instructions = QTextEdit()
         self.assignment_instructions.setMaximumHeight(80)
-        create_btn = QPushButton("Create Assignment")
+        self.assignment_instructions.setPlaceholderText("Exam instructions, scope, and attempt guidance")
+        create_btn = QPushButton("Publish CBT Assignment")
         create_btn.clicked.connect(self._create_assignment)
         form.addRow("Title", self.assignment_title_input)
         form.addRow("Batch", self.assignment_batch_input)
@@ -112,6 +118,7 @@ class FacultyWidget(QWidget):
         layout = QVBoxLayout(page)
         self.monitor_text = QTextEdit()
         self.monitor_text.setReadOnly(True)
+        self.monitor_text.setPlaceholderText("Live cohort intelligence will appear here after assignments are published.")
         layout.addWidget(self.monitor_text)
         self.submission_list = QListWidget()
         layout.addWidget(self.submission_list)
@@ -169,6 +176,7 @@ class FacultyWidget(QWidget):
             self.batch_description_input.toPlainText(),
         )
         self.admin_service.log_action(self.user.id, "batch_created", {"name": self.batch_name_input.text()})
+        show_toast(self, "Cohort created", "success")
         self.batch_name_input.clear()
         self.batch_department_input.clear()
         self.batch_description_input.clear()
@@ -190,6 +198,7 @@ class FacultyWidget(QWidget):
             status=self.assignment_status.currentText(),
         )
         self.admin_service.log_action(self.user.id, "assignment_created", {"title": self.assignment_title_input.text()})
+        show_toast(self, "Assignment published", "success")
         self.assignment_title_input.clear()
         self.assignment_instructions.clear()
         self.refresh()

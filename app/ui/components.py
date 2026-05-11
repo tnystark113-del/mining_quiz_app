@@ -6,6 +6,7 @@ from PyQt6.QtCore import QEasingCurve, QPoint, QPropertyAnimation, QTimer, Qt
 from PyQt6.QtGui import QCursor, QFont, QGuiApplication
 from PyQt6.QtWidgets import (
     QFrame,
+    QGraphicsOpacityEffect,
     QHBoxLayout,
     QLabel,
     QProgressBar,
@@ -39,6 +40,59 @@ class BadgeLabel(QLabel):
         self.setStyleSheet(
             f"background: {color}; color: white; padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 600;"
         )
+
+
+class StatusChip(QLabel):
+    def __init__(self, text: str, color: str = "#2F6BFF") -> None:
+        super().__init__(text)
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setStyleSheet(
+            f"background: {color}; color: #F8FAFC; padding: 5px 9px; border-radius: 10px; "
+            "font-size: 11px; font-weight: 700;"
+        )
+
+
+class FluxSectionHeader(QWidget):
+    def __init__(self, title: str, subtitle: str = "", chip: str = "") -> None:
+        super().__init__()
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        title_stack = QVBoxLayout()
+        title_stack.setContentsMargins(0, 0, 0, 0)
+        heading = QLabel(title)
+        heading.setWordWrap(True)
+        heading.setStyleSheet("font-size: 20px; font-weight: 850; color: #F8FAFC;")
+        title_stack.addWidget(heading)
+        if subtitle:
+            body = QLabel(subtitle)
+            body.setWordWrap(True)
+            body.setStyleSheet("font-size: 12px; color: #94A3B8;")
+            title_stack.addWidget(body)
+        layout.addLayout(title_stack, 1)
+        if chip:
+            layout.addWidget(StatusChip(chip, "#2F6BFF"), alignment=Qt.AlignmentFlag.AlignTop)
+
+
+class CompactMetricCard(CardFrame):
+    def __init__(self, title: str, value: str, accent: str = "#00D4FF", subtitle: str = "") -> None:
+        super().__init__()
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(12, 10, 12, 10)
+        layout.setSpacing(5)
+        self.title_label = QLabel(title)
+        self.title_label.setStyleSheet("color: #94A3B8; font-size: 10px; font-weight: 700; text-transform: uppercase;")
+        self.value_label = QLabel(value)
+        self.value_label.setStyleSheet(f"color: #F8FAFC; font-size: 19px; font-weight: 850; border-left: 3px solid {accent}; padding-left: 9px;")
+        layout.addWidget(self.title_label)
+        layout.addWidget(self.value_label)
+        if subtitle:
+            subtitle_label = QLabel(subtitle)
+            subtitle_label.setWordWrap(True)
+            subtitle_label.setStyleSheet("color: #94A3B8; font-size: 10px;")
+            layout.addWidget(subtitle_label)
+
+    def set_value(self, value: str) -> None:
+        self.value_label.setText(value)
 
 
 class InlineFeedbackLabel(QLabel):
@@ -235,6 +289,25 @@ def show_toast(target: QWidget | None, message: str, level: str = "info", timeou
         return
     host = target.window() if target.window() is not None else target
     ToastFrame(host, message, level=level, timeout_ms=timeout_ms)
+
+
+def fade_in_widget(widget: QWidget, duration_ms: int = 140) -> None:
+    widget.setVisible(True)
+    effect = QGraphicsOpacityEffect(widget)
+    effect.setOpacity(0.0)
+    widget.setGraphicsEffect(effect)
+    animation = QPropertyAnimation(effect, b"opacity", widget)
+    animation.setDuration(duration_ms)
+    animation.setStartValue(0.0)
+    animation.setEndValue(1.0)
+    animation.setEasingCurve(QEasingCurve.Type.OutCubic)
+
+    def clear_effect() -> None:
+        widget.setGraphicsEffect(None)
+
+    animation.finished.connect(clear_effect)
+    widget._flux_fade_animation = animation
+    animation.start()
 
 
 def screen_available_geometry(widget: QWidget | None) -> object:

@@ -151,7 +151,7 @@ class MainWindow(QMainWindow):
         title_block = QVBoxLayout()
         self.header_title = QLabel("Dashboard")
         self.header_title.setStyleSheet("font-size: 24px; font-weight: 800;")
-        self.header_subtitle = QLabel("Real progress, real practice, real reporting.")
+        self.header_subtitle = QLabel("Command your mining exam preparation with live practice, analytics, and review workflows.")
         self.header_subtitle.setStyleSheet("color: #94A3B8;")
         self.header_subtitle.setWordWrap(True)
         title_block.addWidget(self.header_title)
@@ -309,15 +309,15 @@ class MainWindow(QMainWindow):
         label = self.page_specs[index][0]
         self.header_title.setText(label)
         subtitles = {
-            "Dashboard": "Real progress, real practice, real reporting.",
-            "Quiz Center": "Enter the exam flow, continue saved sessions, or retry weak areas.",
-            "Learning Center": "Concept revision, spaced repetition, and mining calculators.",
-            "Analytics": "Visualize trends, performance, and topic-level accuracy.",
-            "Leaderboard": "Track ranks, podium positions, and LAN classroom competition.",
-            "Faculty": "Manage batches, assignments, and submissions.",
-            "Question Bank": "Browse approved questions, review pending submissions, and open full previews.",
-            "Reports": "Generate PDFs, create certificates, and audit question workflow activity.",
-            "Update Center": "Check release information and import question patches.",
+            "Dashboard": "Monitor progress, recommendations, streaks, and exam-readiness signals.",
+            "Quiz Center": "Run CBT-style exam sessions with autosave, review flags, and palette navigation.",
+            "Learning Center": "Revise concepts, repair mistakes, and use mining calculators.",
+            "Analytics": "Track readiness, accuracy, learning velocity, and weak-topic patterns.",
+            "Leaderboard": "Compare rankings, podium positions, and LAN classroom competition.",
+            "Faculty": "Manage batches, assignments, and learner submissions.",
+            "Question Bank": "Search approved questions, review pending submissions, and control bulk workflows.",
+            "Reports": "Generate reports, certificates, backups, and audit timeline evidence.",
+            "Update Center": "Manage releases, question patches, generated assets, and recovery tools.",
         }
         self.header_subtitle.setText(subtitles.get(label, ""))
         self.refresh_current_page()

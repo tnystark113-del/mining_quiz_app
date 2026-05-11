@@ -6,6 +6,7 @@ from PyQt6.QtWidgets import (
     QComboBox,
     QFileDialog,
     QFormLayout,
+    QHBoxLayout,
     QLabel,
     QMessageBox,
     QPushButton,
@@ -31,13 +32,15 @@ class UpdateWidget(QWidget):
 
     def _build(self) -> None:
         root = QVBoxLayout(self)
-        root.addWidget(SectionTitle("Update Center", "Check releases, apply question-bank patches, and keep the app current"))
+        root.setSpacing(14)
+        root.addWidget(SectionTitle("Update Center", "Manage release notes, question-bank patches, and generated Flux assets"))
         card = CardFrame()
         layout = QVBoxLayout(card)
-        check_btn = QPushButton("Check for Updates")
+        action_row = QHBoxLayout()
+        check_btn = QPushButton("Refresh Release Notes")
         check_btn.setIcon(optional_icon("refresh.png", fallback=QStyle.StandardPixmap.SP_BrowserReload, widget=self))
         check_btn.clicked.connect(self._check_updates)
-        sample_btn = QPushButton("Create Sample Manifest")
+        sample_btn = QPushButton("Create Manifest Template")
         sample_btn.setIcon(optional_icon("save.png", fallback=QStyle.StandardPixmap.SP_DialogSaveButton, widget=self))
         sample_btn.clicked.connect(self._create_manifest)
         patch_btn = QPushButton("Apply Question Patch CSV")
@@ -45,9 +48,10 @@ class UpdateWidget(QWidget):
         patch_btn.clicked.connect(self._apply_patch)
         self.output = QTextEdit()
         self.output.setReadOnly(True)
-        layout.addWidget(check_btn)
-        layout.addWidget(sample_btn)
-        layout.addWidget(patch_btn)
+        action_row.addWidget(check_btn)
+        action_row.addWidget(sample_btn)
+        action_row.addWidget(patch_btn)
+        layout.addLayout(action_row)
         layout.addWidget(self.output)
         root.addWidget(card)
 
@@ -98,6 +102,7 @@ class UpdateWidget(QWidget):
         reset_btn = QPushButton("Reset Generated Defaults")
         reset_btn.setIcon(optional_icon("refresh.png", fallback=QStyle.StandardPixmap.SP_BrowserReload, widget=self))
         reset_btn.clicked.connect(self._reset_assets)
+        asset_form.addRow("", QLabel("Asset Gallery Controls"))
         asset_form.addRow("Asset Type", self.asset_category)
         asset_form.addRow("Asset Name", self.asset_target)
         asset_form.addRow("", replace_btn)
@@ -107,7 +112,7 @@ class UpdateWidget(QWidget):
 
     def refresh(self) -> None:
         ensure_default_assets()
-        self.output.setText("Use 'Check for Updates' to refresh release information.")
+        self.output.setText("Refresh release notes to view version status, patch notes, and available question-bank updates.")
 
     def _check_updates(self) -> None:
         result = self.update_service.check_for_updates()

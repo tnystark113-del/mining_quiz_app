@@ -85,6 +85,7 @@ class QuizEngine:
             "remaining_sec": duration_limit_sec,
             "questions": questions,
             "answers": {},
+            "visited": [0],
             "started_at": self.db.now(),
         }
         session_id = self.db.execute(
@@ -541,4 +542,8 @@ class QuizEngine:
     def _row_to_session(self, row) -> dict[str, Any]:
         payload = dict(row)
         payload["state"] = self.db.loads(payload["session_data"], {}) or {}
+        payload["state"].setdefault("current_index", 0)
+        payload["state"].setdefault("remaining_sec", payload.get("duration_limit_sec", 0))
+        payload["state"].setdefault("answers", {})
+        payload["state"].setdefault("visited", [int(payload["state"].get("current_index", 0) or 0)])
         return payload

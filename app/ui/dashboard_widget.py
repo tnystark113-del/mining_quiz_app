@@ -45,14 +45,14 @@ class DashboardWidget(QWidget):
 
     def _build(self) -> None:
         self.setObjectName("dashboardPage")
-        apply_optional_wallpaper(self, "dashboard_bg.jpg", object_name="dashboardPage", overlay="rgba(15, 23, 42, 0.72)")
+        apply_optional_wallpaper(self, "dashboard_bg.jpg", object_name="dashboardPage", overlay="rgba(7, 17, 31, 0.76)")
         root = QVBoxLayout(self)
-        root.setSpacing(18)
+        root.setSpacing(14)
 
         hero_row = QHBoxLayout()
         hero = HeroBanner(
             f"Welcome back, {self.user.name}",
-            "Track your momentum, sharpen weak areas, and stay exam ready.",
+            "Master mining concepts with intelligent practice, real exam simulation, and sharp weak-area recovery.",
             chip_text=self.user.role.title(),
         )
         hero.set_leading_widget(avatar_label(self.user.name, self.user.avatar_color, self.user.role))
@@ -72,14 +72,14 @@ class DashboardWidget(QWidget):
         stats_grid.addWidget(self.tests_card, 0, 3)
         root.addLayout(stats_grid)
 
-        quick_actions_title = SectionTitle("Quick Actions", "Jump straight into your next productive step")
+        quick_actions_title = SectionTitle("Command Center", "Jump straight into your next high-value practice action")
         root.addWidget(quick_actions_title)
         action_row = QHBoxLayout()
         for label, action_name in [
-            ("Start Quiz", "start_quiz"),
-            ("Continue Test", "continue_quiz"),
-            ("Review Mistakes", "review_mistakes"),
-            ("Leaderboard", "leaderboard"),
+            ("Start Exam", "start_quiz"),
+            ("Resume Session", "continue_quiz"),
+            ("Repair Mistakes", "review_mistakes"),
+            ("View Rankings", "leaderboard"),
         ]:
             button = QPushButton(label)
             button.clicked.connect(lambda checked=False, action=action_name: self.quickActionRequested.emit(action))
@@ -102,18 +102,18 @@ class DashboardWidget(QWidget):
         self.notifications_label = QLabel()
         self.notifications_label.setWordWrap(True)
 
-        content_grid.addWidget(self._section_card("Recent Tests", self.recent_tests), 0, 0, 1, 2)
-        content_grid.addWidget(self._section_card("Weak Topics", self.weak_topics_label), 0, 2)
-        content_grid.addWidget(self._section_card("Achievements", self.achievements_label), 0, 3)
-        content_grid.addWidget(self._section_card("Motivation", self.motivation_label), 1, 2)
-        content_grid.addWidget(self._section_card("Notifications", self.notifications_label), 1, 3)
+        content_grid.addWidget(self._section_card("Recent Exam History", self.recent_tests), 0, 0, 1, 2)
+        content_grid.addWidget(self._section_card("Weak Topic Radar", self.weak_topics_label), 0, 2)
+        content_grid.addWidget(self._section_card("Achievement Track", self.achievements_label), 0, 3)
+        content_grid.addWidget(self._section_card("Smart Recommendation", self.motivation_label), 1, 2)
+        content_grid.addWidget(self._section_card("Priority Alerts", self.notifications_label), 1, 3)
 
         self.score_chart = ChartCard()
         self.accuracy_chart = ChartCard()
         self.subject_chart = ChartCard()
-        content_grid.addWidget(self._section_card("Score Trend", self.score_chart.canvas), 1, 0)
-        content_grid.addWidget(self._section_card("Accuracy Progress", self.accuracy_chart.canvas), 1, 1)
-        content_grid.addWidget(self._section_card("Subject Performance", self.subject_chart.canvas), 2, 0, 1, 2)
+        content_grid.addWidget(self._section_card("Score Velocity", self.score_chart.canvas), 1, 0)
+        content_grid.addWidget(self._section_card("Accuracy Curve", self.accuracy_chart.canvas), 1, 1)
+        content_grid.addWidget(self._section_card("Subject Mastery", self.subject_chart.canvas), 2, 0, 1, 2)
         root.addLayout(content_grid)
 
     def _section_card(self, title: str, body: QWidget) -> QWidget:
@@ -138,12 +138,12 @@ class DashboardWidget(QWidget):
         self.goal_card.update_progress(analytics["goal_progress"], analytics["daily_goal"])
 
         self._populate_recent_tests(analytics["recent_tests"])
-        self.weak_topics_label.setText("\n".join(f"• {topic}" for topic in analytics["weak_topics"]) or "No weak topics yet.")
+        self.weak_topics_label.setText("\n".join(f"- {topic}" for topic in analytics["weak_topics"]) or "Smart revision insights will appear here as you progress.")
         self.achievements_label.setText(", ".join(APP_BADGES[: min(len(analytics["recent_tests"]) + 1, len(APP_BADGES))]))
         self.motivation_label.setText(random.choice(MOTIVATIONAL_LINES))
         notifications = self.notification_service.unread_for_user(self.user.id)
         self.notifications_label.setText(
-            "\n\n".join(f"{item['title']}\n{item['body']}" for item in notifications[:4]) or "No new notifications."
+            "\n\n".join(f"{item['title']}\n{item['body']}" for item in notifications[:4]) or "No priority alerts right now."
         )
         self._plot_score_trend(analytics["trend"])
         self._plot_accuracy_trend(analytics["accuracy_progress"])
@@ -159,9 +159,9 @@ class DashboardWidget(QWidget):
     def _plot_score_trend(self, trend: list[dict]) -> None:
         axis = self.score_chart.clear_axes()
         scores = [entry["score"] for entry in trend]
-        axis.plot(range(1, len(scores) + 1), scores, color="#2563EB", linewidth=2.2, marker="o")
+        axis.plot(range(1, len(scores) + 1), scores, color="#2F6BFF", linewidth=2.2, marker="o")
         axis.set_title("Score Trend", color="#F8FAFC")
-        axis.grid(color="#334155", alpha=0.3)
+        axis.grid(color="#00D4FF", alpha=0.16)
         self.score_chart.canvas.draw_idle()
 
     def _plot_accuracy_trend(self, trend: list[dict]) -> None:
@@ -170,15 +170,15 @@ class DashboardWidget(QWidget):
         axis.fill_between(range(1, len(values) + 1), values, color="#22C55E", alpha=0.35)
         axis.plot(range(1, len(values) + 1), values, color="#22C55E", linewidth=2.2)
         axis.set_title("Accuracy Progress", color="#F8FAFC")
-        axis.grid(color="#334155", alpha=0.3)
+        axis.grid(color="#00D4FF", alpha=0.16)
         self.accuracy_chart.canvas.draw_idle()
 
     def _plot_subject_performance(self, subject_progress: dict[str, float]) -> None:
         axis = self.subject_chart.clear_axes()
         subjects = list(subject_progress.keys())
         scores = list(subject_progress.values())
-        axis.bar(subjects, scores, color="#38BDF8")
+        axis.bar(subjects, scores, color="#00D4FF")
         axis.set_title("Subject Performance", color="#F8FAFC")
         axis.tick_params(axis="x", rotation=35)
-        axis.grid(color="#334155", alpha=0.2, axis="y")
+        axis.grid(color="#00D4FF", alpha=0.14, axis="y")
         self.subject_chart.canvas.draw_idle()

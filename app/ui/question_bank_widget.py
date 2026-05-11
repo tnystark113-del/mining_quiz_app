@@ -91,7 +91,7 @@ class QuestionEditorDialog(QDialog):
     def _build(self) -> None:
         root = QVBoxLayout(self)
         root.setSpacing(14)
-        root.addWidget(SectionTitle("New Question", "Create a production-ready question with autosave and crash recovery"))
+        root.addWidget(SectionTitle("Question Authoring", "Create validated CBT-ready questions with autosave and approval workflow support"))
         self.feedback_label = InlineFeedbackLabel()
         root.addWidget(self.feedback_label)
         self.loading_strip = LoadingStrip("Saving question...")
@@ -141,7 +141,7 @@ class QuestionEditorDialog(QDialog):
         self.question_type_input.currentTextChanged.connect(self._toggle_question_type_fields)
         self.tags_input = QLineEdit()
         self.tags_input.setPlaceholderText("Optional tags, comma separated")
-        layout.addRow("Basic Info", QLabel("Subject, topic, difficulty, type, and tags"))
+        layout.addRow("Basic Info", QLabel("Classify the question for search, analytics, and adaptive practice"))
         layout.addRow("Subject", self.subject_input)
         layout.addRow("Topic", self.topic_input)
         layout.addRow("Difficulty", self.difficulty_input)
@@ -157,7 +157,7 @@ class QuestionEditorDialog(QDialog):
         self.question_text_input = QTextEdit()
         self.question_text_input.setMaximumHeight(180)
         self.question_text_input.setPlaceholderText("Enter the full question text.")
-        layout.addRow("Question Content", QLabel("Use scenario text only for case-study questions"))
+        layout.addRow("Question Content", QLabel("Write the exact stem learners will see in the exam panel"))
         layout.addRow("Scenario", self.scenario_input)
         layout.addRow("Question Text", self.question_text_input)
         return card
@@ -178,7 +178,7 @@ class QuestionEditorDialog(QDialog):
         self.tolerance_input.setDecimals(4)
         self.formula_input = QTextEdit()
         self.formula_input.setMaximumHeight(100)
-        layout.addRow("Options / Answers", QLabel("MCQ and case-study questions use options; numerical questions use numeric answer fields"))
+        layout.addRow("Options / Answers", QLabel("Use options for MCQ/case-study and numeric fields for calculation questions"))
         layout.addRow("Option A", self.option_a_input)
         layout.addRow("Option B", self.option_b_input)
         layout.addRow("Option C", self.option_c_input)
@@ -222,7 +222,7 @@ class QuestionEditorDialog(QDialog):
         row.setContentsMargins(0, 0, 0, 0)
         row.addWidget(self.image_path_input)
         row.addWidget(browse_btn)
-        helper = QLabel("Optional image path. The app safely skips missing media when previewing.")
+        helper = QLabel("Optional media. Missing files are skipped safely and never block the exam flow.")
         helper.setStyleSheet("color: #94A3B8;")
         layout.addRow("Media Upload", host)
         layout.addRow("", helper)
@@ -462,7 +462,7 @@ class QuestionPreviewDialog(QDialog):
     def _build(self) -> None:
         root = QVBoxLayout(self)
         root.setSpacing(14)
-        root.addWidget(SectionTitle("Question Preview", "Review full question content, metadata, and approval state"))
+        root.addWidget(SectionTitle("Question Preview", "Inspect the full CBT item, explanation, metadata, and approval state"))
         self.feedback_label = InlineFeedbackLabel()
         root.addWidget(self.feedback_label)
 
@@ -720,7 +720,7 @@ class QuestionBankWidget(QWidget):
     def _build(self) -> None:
         root = QVBoxLayout(self)
         root.setSpacing(16)
-        root.addWidget(SectionTitle("Question Bank", "Browse, search, approve, bulk manage, and recover question workflows safely"))
+        root.addWidget(SectionTitle("Question Bank Command", "Search, approve, preview, export, and recover CBT-ready mining questions"))
 
         self.info_label = QLabel(self._info_message())
         self.info_label.setWordWrap(True)
@@ -729,7 +729,7 @@ class QuestionBankWidget(QWidget):
 
         self.feedback_label = InlineFeedbackLabel()
         root.addWidget(self.feedback_label)
-        self.loading_strip = LoadingStrip("Loading question bank...")
+        self.loading_strip = LoadingStrip("Indexing question bank...")
         root.addWidget(self.loading_strip)
 
         actions_card = self._build_actions_card()
@@ -742,7 +742,7 @@ class QuestionBankWidget(QWidget):
     def _build_actions_card(self) -> QWidget:
         card = CardFrame()
         layout = QHBoxLayout(card)
-        helper = QLabel("Bulk tools, undo/redo, and CSV workflows")
+        helper = QLabel("CSV workflows, bulk approval, undo/redo, and production review controls")
         helper.setStyleSheet("color: #94A3B8;")
         layout.addWidget(helper)
         layout.addStretch(1)
@@ -778,17 +778,17 @@ class QuestionBankWidget(QWidget):
 
         row = QHBoxLayout()
         self.keyword_filter = QLineEdit()
-        self.keyword_filter.setPlaceholderText("Search by keywords")
+        self.keyword_filter.setPlaceholderText("Search stem, explanation, subject, or topic")
         self.tag_filter = QLineEdit()
-        self.tag_filter.setPlaceholderText("Search tags")
+        self.tag_filter.setPlaceholderText("Filter by tags")
         self.status_filter = QComboBox()
         self.added_by_filter = QComboBox()
         self.subject_filter = QComboBox()
         self.topic_filter = QComboBox()
         self.difficulty_filter = QComboBox()
-        self.refresh_btn = QPushButton("Refresh")
+        self.refresh_btn = QPushButton("Refresh Bank")
         self.refresh_btn.clicked.connect(lambda: self.refresh_questions(reset_page=True))
-        clear_btn = QPushButton("Clear Filters")
+        clear_btn = QPushButton("Reset Filters")
         clear_btn.clicked.connect(self._clear_filters)
 
         row.addWidget(self.keyword_filter, 2)
@@ -882,7 +882,7 @@ class QuestionBankWidget(QWidget):
             self.current_page = 0
         self.feedback_label.clear_message()
         self._refresh_filter_options()
-        self.loading_strip.set_loading(True, "Loading question bank...")
+        self.loading_strip.set_loading(True, "Indexing question bank...")
         QApplication.processEvents()
 
         try:
